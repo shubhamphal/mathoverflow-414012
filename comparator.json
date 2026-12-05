@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow414012.isPresheafCategory_iff_cocomplete_and_tinyGenerator",
+    "Mathoverflow414012.presheaf_isTiny_iff_retract_yoneda",
+    "Mathoverflow414012.isPresheafCategory_tiny_small_skeleton",
+    "Mathoverflow414012.presheaf_equivalence_iff_karoubi_equivalence",
+    "Mathoverflow414012.collage_presheaf_fibredEquivalence",
+    "Mathoverflow414012.presheafGrothendieck_cocomplete_and_tripleAdjunction",
+    "Mathoverflow414012.presheafGrothendieck_karoubi_fibredEquivalence",
+    "Mathoverflow414012.presheafGrothendieck_isTiny_classification",
+    "Mathoverflow414012.mathoverflow_414012",
+    "Mathoverflow414012.mathoverflow_414012_idempotentComplete",
+    "Mathoverflow414012.strictly_displayedFamilial_iff_pra_and_strictDiscreteFibration",
+    "Mathoverflow414012.discrete_presheafGrothendieck_iff_familiallyRepresentable",
+    "Mathoverflow414012.presheafGrothendieck_arbitrary_base_iff",
+    "Mathoverflow414012.essentialStrictInitialBifibration_isPresheafCategory_iff",
+    "Mathoverflow414012.retractiveIndexedCategory_strictInitial_sharp",
+    "Mathoverflow414012.discrete_contravariant_elements_isPresheafCategory_iff",
+    "Mathoverflow414012.collage_direct_and_finite_iff",
+    "Mathoverflow414012.direct_derivative_collage_equivalence",
+    "Mathoverflow414012.elementExtension_presheaf_and_naive_conjecture_false",
+    "Mathoverflow414012.cospanPi0Cat_preservesColimits_not_presheafCategory",
+    "Mathoverflow414012.not_cocontinuous_implies_isPresheafCategory",
+    "Mathoverflow414012.sharp_independence_counterexamples"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

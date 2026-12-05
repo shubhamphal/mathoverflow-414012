@@ -1,0 +1,401 @@
+version: "v0.4"
+
+project:
+  name: "mathoverflow-414012"
+  description: >
+    Complete universe-polymorphic Lean 4 and Mathlib formalization resolving MathOverflow question
+    414012 ("When is a Grothendieck construction a presheaf category?", posed by Mike Shulman on
+    January 17, 2022), giving exact necessary and sufficient characterizations of when presheaf
+    and indexed Grothendieck constructions over presheaf categories (and arbitrary bases) are again
+    small presheaf categories, together with a left-adjoint cocontinuous counterexample and five
+    sharp independence witnesses. Via Bunge tiny-generator recognition, Karoubi Morita invariance,
+    the Carboni-Johnstone and Henry collage fibred equivalence, and exact classification of tiny
+    objects in PresheafGrothendieck D via D-generic elements, we establish the five-way main
+    characterization mathoverflow_414012 (in terms of Karoubi displayed-familial presentations,
+    parametric-right-adjoint Street fibrations, connected-limit preservation with a small generic
+    generator, and collage presheaf fibred equivalence) and its idempotent-complete, strict Weber,
+    discrete familial-representability, arbitrary-base, and essential strict-initial bifibration
+    specializations, prove direct-collage and derivative decompositions, refute both the naive
+    formula and cocontinuity sufficiency via cospanPi0Cat, and prove five-way sharp independence.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.CT"
+  msc2020:
+    - "18D30"
+    - "18F20"
+    - "18A35"
+    - "18C35"
+    - "18N10"
+
+sources:
+  - title: "When Is a Grothendieck Construction a Presheaf Category?"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_414012.pdf"
+    relationship: "other"
+    note: >
+      Accompanying self-contained 31-page AMS paper (LaTeX source at
+      paper/mathoverflow_414012.tex) proving the universe-polymorphic five-way characterization of
+      presheaf Grothendieck constructions, the strict Weber p.r.a. and familial-representability
+      corollaries, the essential strict-initial bifibration characterization and retractive-over
+      sharpness, direct-collage and derivative-decomposition theorems, the left-adjoint
+      cospanPi0Cat refutation of cocontinuity sufficiency, and all five sharp independence
+      counterexamples, aligned 1-to-1 with all 71 public definitions and 22 exported theorems of
+      Mathoverflow414012.lean.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "When is a Grothendieck construction a presheaf category?"
+    authors:
+      - "Mike Shulman"
+    type: "web"
+    location: "https://mathoverflow.net/questions/414012"
+    relationship: "background"
+    note: >
+      MathOverflow question 414012 (posed January 17, 2022), asking for conditions on a Cat-valued
+      functor on a presheaf category under which its Grothendieck construction is equivalent to a
+      small presheaf category.
+  - title: "Connected limits, familial representability and Artin glueing"
+    authors:
+      - "Aurelio Carboni"
+      - "Peter Johnstone"
+    type: "paper"
+    location: "https://doi.org/10.1017/S0960129500001183"
+    relationship: "background"
+    note: >
+      Mathematical Structures in Computer Science 5 (1995), no. 4, 441-459 (with corrigenda in
+      vol. 14 (2004), no. 1, 185-187); background on connected limits, familial representability,
+      and presheafness of Artin glueings.
+  - title: "Non-unital polygraphs form a presheaf category"
+    authors:
+      - "Simon Henry"
+    type: "paper"
+    location: "https://doi.org/10.21136/HS.2019.06"
+    relationship: "background"
+    note: >
+      Higher Structures 3 (2019), no. 1, 248-291 (Theorem 2.1.6); background on collage presheaf
+      categories and recognition of presheaf categories over P(C).
+  - title: "Relative functor categories and categories of algebras"
+    authors:
+      - "Marta C. Bunge"
+    type: "paper"
+    location: "https://doi.org/10.1016/0021-8693(69)90102-1"
+    relationship: "background"
+    note: >
+      Journal of Algebra 11 (1969), no. 1, 64-101; background on recognition of small presheaf
+      categories via small cocompleteness and a small family of tiny generators.
+  - title: "Familial 2-functors and parametric right adjoints"
+    authors:
+      - "Mark Weber"
+    type: "paper"
+    location: "https://doi.org/10.70930/tac/9l84qqh9"
+    relationship: "background"
+    note: >
+      Theory and Applications of Categories 18 (2007), no. 22, 665-732; background on parametric
+      right adjoints and generic factorizations for Cat-valued functors.
+
+status:
+  scope: >
+    Complete universe-polymorphic proofs of all 22 exported theorems in namespace
+    Mathoverflow414012, together with all 71 supporting public definitions, structures, inductive
+    types, and instances: Bunge tiny-generator recognition, Yoneda-retract characterization of tiny
+    presheaves, tiny essential skeleton, Karoubi Morita equivalence, collage presheaf fibred
+    equivalence, cocompleteness and triple adjunction of PresheafGrothendieck D, Karoubi
+    invariance, tiny-object classification via D-generic elements, five-way main characterization
+    (mathoverflow_414012) and idempotent-complete, strict Weber displayed-familial, discrete
+    familial-representability, and arbitrary-base specializations, essential strict-initial
+    bifibration theorem and retractive-over sharpness, discrete contravariant elements, direct and
+    finite collage characterization, direct derivative collage equivalence, elementExtension and
+    naive-conjecture disproof, left-adjoint cospanPi0Cat disproof of cocontinuity sufficiency, and
+    five sharp independence counterexamples.
+  completeness: "complete"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind proving and verification pipeline"
+      tool_setup: >
+        Gemini system performing proof construction, universe-polymorphic Lean 4 formalization
+        against Mathlib, kernel and axiom verification, comparator checking, and AMS paper
+        preparation.
+      scope: >
+        Bunge tiny-generator recognition and Karoubi invariance, Carboni-Johnstone and Henry
+        collage equivalence, D-generic tiny-object classification and five-way characterization of
+        presheaf Grothendieck constructions, Weber strict p.r.a. and familial-representability
+        corollaries, essential strict-initial bifibration characterization and sharpness, direct
+        and finite collage theorems, direct derivative decomposition, cospanPi0Cat left-adjoint
+        disproof and five sharp independence counterexamples, Lean 4 formalization in
+        Mathoverflow414012.lean, and companion paper paper/mathoverflow_414012.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >
+    Verified statement fidelity of all 71 public definitions, structures, inductive types, and
+    instances and all 22 exported theorems against MathOverflow question 414012, checked zero-sorry
+    zero-warning and standard-axiom-only compilation under mathlibStandardSet linters at default
+    heartbeat budget, verified Challenge.lean against Solution.lean with the official Lean
+    comparator, and checked declaration and proof alignment with paper/mathoverflow_414012.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - "Mathoverflow414012"
+
+alignment:
+  definitions:
+    - source: "Section 2.1"
+      lean: "Mathoverflow414012.IsPresheafCategory"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Predicate expressing equivalence to K^op => Type u for some u-small category K."
+    - source: "Section 2.1"
+      lean: "Mathoverflow414012.IsTiny"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "u-tininess: the covariant hom-functor Hom(T, -) preserves all u-small colimits."
+    - source: "Section 2.1"
+      lean: "Mathoverflow414012.IsSmallTinyGenerator"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "u-indexed conservative generating family of u-tiny objects."
+    - source: "Section 3.1"
+      lean: "Mathoverflow414012.PresheafGrothendieck"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Contravariant presheaf Grothendieck construction G(D) of D : B => Cat_u."
+    - source: "Section 2.3"
+      lean: "Mathoverflow414012.IsFibredEquivalence"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Equivalence of total categories compatible with base projections up to natural isomorphism."
+    - source: "Section 2.3"
+      lean: "Mathoverflow414012.Collage"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Carboni-Johnstone and Henry collage (cograph) Coll(C, pi) for pi : I => P(C)."
+    - source: "Section 2.3"
+      lean: "Mathoverflow414012.displayedFamilial"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Displayed-familial comma diagram Fam_pi(X) = (pi downarrow X) over P(C)."
+    - source: "Section 3.1"
+      lean: "Mathoverflow414012.karoubiCatFunctor"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Karoubi idempotent-completion endofunctor Kar : Cat_u => Cat_u."
+    - source: "Section 3.2"
+      lean: "Mathoverflow414012.IsGenericElement"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "D-generic element predicate characterized by bijectivity of genericComparison."
+    - source: "Section 4.1"
+      lean: "Mathoverflow414012.DisplayedFamilialPresentation"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Coherent pseudonatural equivalence (pi downarrow X) ~ D(X) from a u-small diagram pi : I => B."
+    - source: "Section 4.1"
+      lean: "Mathoverflow414012.IsStreetDiscreteFibration"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Street (essential) discrete fibration condition on the induced terminal-slice projection."
+    - source: "Section 4.1"
+      lean: "Mathoverflow414012.IsPraStreetFibration"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Parametric-right-adjoint Street-fibration condition on D."
+    - source: "Section 4.1"
+      lean: "Mathoverflow414012.HasSmallGenericGenerator"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "u-small generating family of D-generic elements."
+    - source: "Section 4.3"
+      lean: "Mathoverflow414012.IsStrictDiscreteFibration"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Strict unique-lifting discrete fibration condition."
+    - source: "Section 4.3"
+      lean: "Mathoverflow414012.IsStrictlyDisplayedFamilial"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Strict natural isomorphism D ~ Fam_pi for a u-small diagram pi."
+    - source: "Section 4.3"
+      lean: "Mathoverflow414012.IsFamiliallyRepresentable"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Familial representability of a set-valued functor G : B => Type u as a coproduct of representables."
+    - source: "Section 5.2"
+      lean: "Mathoverflow414012.ClovenIndexedCategory"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Coherent cloven indexed category F : B^op => CAT."
+    - source: "Section 5.2"
+      lean: "Mathoverflow414012.IndexedGrothendieck"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Contravariant indexed Grothendieck construction over B."
+    - source: "Section 5.2"
+      lean: "Mathoverflow414012.IsEssentialStrictInitialBifibration"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Cocomplete strict-initial fibers with cocontinuous reindexing right adjoints f_! -| f^*."
+    - source: "Section 5.3"
+      lean: "Mathoverflow414012.retractiveIndexedCategory"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Cloven indexed category of retractive objects proving sharpness of strict initiality."
+    - source: "Section 6.1"
+      lean: "Mathoverflow414012.IsDirectOfHeight"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Existence of a strict degree-raising direct grading of finite height."
+    - source: "Section 6.2"
+      lean: "Mathoverflow414012.elementExtension"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Category-of-elements extension ElExt(D_0) : P(C) => Cat_u."
+    - source: "Section 6.2"
+      lean: "Mathoverflow414012.cospanPi0Cat"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Left-adjoint connected-component functor on WalkingCospan presheaves refuting cocontinuity sufficiency."
+    - source: "Section 6.3"
+      lean: "Mathoverflow414012.sym2DiscreteCat"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Discrete unordered-pair functor X |-> Discrete(Sym2 X) failing connected-limit preservation."
+    - source: "Section 6.3"
+      lean: "Mathoverflow414012.z2ActionGroupoidCat"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Z_2-action groupoid functor X^2 // Z_2 separating groupoid fibers from strict discrete fibrations."
+  statements:
+    - source: "Theorem 1.1(1), Section 2.1"
+      lean: "Mathoverflow414012.isPresheafCategory_iff_cocomplete_and_tinyGenerator"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Bunge recognition of u-small presheaf categories via u-cocompleteness and a u-small tiny generating family."
+    - source: "Theorem 1.1(1), Section 2.1"
+      lean: "Mathoverflow414012.presheaf_isTiny_iff_retract_yoneda"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Characterization of u-tiny objects in P(C) as exact retracts of representable Yoneda presheaves."
+    - source: "Theorem 1.1(1), Section 2.2"
+      lean: "Mathoverflow414012.isPresheafCategory_tiny_small_skeleton"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Every u-small presheaf category is idempotent-complete and its u-tiny objects admit a u-small essential skeleton."
+    - source: "Theorem 1.1(1), Section 2.2"
+      lean: "Mathoverflow414012.presheaf_equivalence_iff_karoubi_equivalence"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Morita criterion: two u-small categories have equivalent presheaf categories iff their Karoubi completions are equivalent."
+    - source: "Theorem 1.1(1), Section 2.3"
+      lean: "Mathoverflow414012.collage_presheaf_fibredEquivalence"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Carboni-Johnstone and Henry fibred equivalence between P(Coll(C, pi)) and PresheafGrothendieck (displayedFamilial pi) over P(C)."
+    - source: "Theorem 1.1(2), Section 3.1"
+      lean: "Mathoverflow414012.presheafGrothendieck_cocomplete_and_tripleAdjunction"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Small cocompleteness of PresheafGrothendieck D and the triple adjunction around its projection functor."
+    - source: "Theorem 1.1(2), Section 3.1"
+      lean: "Mathoverflow414012.presheafGrothendieck_karoubi_fibredEquivalence"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Fibred equivalence between Karoubi (PresheafGrothendieck D) and PresheafGrothendieck (D >>> karoubiCatFunctor)."
+    - source: "Theorem 1.1(3), Section 3.2"
+      lean: "Mathoverflow414012.presheafGrothendieck_isTiny_classification"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Exact classification of u-tiny objects in PresheafGrothendieck D via D-generic elements and tiny fiber presheaves."
+    - source: "Theorem 1.2, Section 4.2"
+      lean: "Mathoverflow414012.mathoverflow_414012"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Main five-way universe-polymorphic characterization of when PresheafGrothendieck D over P(C) is a u-small presheaf category."
+    - source: "Theorem 1.2, Section 4.2"
+      lean: "Mathoverflow414012.mathoverflow_414012_idempotentComplete"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Idempotent-complete specialization linking presheafness of G(D), displayed-familial presentation, p.r.a. Street fibration, connected-limit Street fibration with small generic generator, and collage equivalence."
+    - source: "Corollary 1.3(1), Section 4.3"
+      lean: "Mathoverflow414012.strictly_displayedFamilial_iff_pra_and_strictDiscreteFibration"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Strict Weber characterization: IsStrictlyDisplayedFamilial D iff terminalSliceFunctor D has a left adjoint and D is a strict discrete fibration."
+    - source: "Corollary 1.3(2), Section 4.3"
+      lean: "Mathoverflow414012.discrete_presheafGrothendieck_iff_familiallyRepresentable"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Discrete-fiber characterization: PresheafGrothendieck (G >>> discreteCatFunctor) is a u-small presheaf category iff IsFamiliallyRepresentable G."
+    - source: "Theorem 1.4(1), Section 5.1"
+      lean: "Mathoverflow414012.presheafGrothendieck_arbitrary_base_iff"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Characterization of presheafness of PresheafGrothendieck D over an arbitrary base category B."
+    - source: "Theorem 1.4(2), Section 5.2"
+      lean: "Mathoverflow414012.essentialStrictInitialBifibration_isPresheafCategory_iff"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Essential strict-initial bifibration theorem: IndexedGrothendieck F over P(C) is a u-small presheaf category iff every representable fiber is."
+    - source: "Theorem 1.4(3), Section 5.3"
+      lean: "Mathoverflow414012.retractiveIndexedCategory_strictInitial_sharp"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Retractive-over-category counterexample proving strict necessity of strict initial objects in the bifibration theorem."
+    - source: "Theorem 1.4(4), Section 5.3"
+      lean: "Mathoverflow414012.discrete_contravariant_elements_isPresheafCategory_iff"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Exact characterization of when the contravariant category of elements over P(C) is a u-small presheaf category."
+    - source: "Theorem 1.5(1), Section 6.1"
+      lean: "Mathoverflow414012.collage_direct_and_finite_iff"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Characterization of one-way direct and finite collage categories Coll(C, pi) for presheaf Grothendieck constructions."
+    - source: "Theorem 1.5(2), Section 6.1"
+      lean: "Mathoverflow414012.direct_derivative_collage_equivalence"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Exact direct-category slice decomposition equivalence for displayed-familial presheaf Grothendieck constructions."
+    - source: "Theorem 1.6(1), Section 6.2"
+      lean: "Mathoverflow414012.elementExtension_presheaf_and_naive_conjecture_false"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Every elementExtension D_0 yields a presheaf Grothendieck construction, while a bicontinuous discrete functor refutes the naive P(Grothendieck (yoneda >>> D)) formula."
+    - source: "Theorem 1.6(2), Section 6.2"
+      lean: "Mathoverflow414012.cospanPi0Cat_preservesColimits_not_presheafCategory"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Left-adjoint functor cospanPi0Cat on WalkingCospan presheaves preserving all small colimits with terminal representable fibers whose Grothendieck construction is not a presheaf category."
+    - source: "Theorem 1.6(2), Section 6.2"
+      lean: "Mathoverflow414012.not_cocontinuous_implies_isPresheafCategory"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Negative resolution of cocontinuity sufficiency: preserving all small colimits with presheaf representable fibers does not imply a presheaf Grothendieck construction."
+    - source: "Theorem 1.7, Section 6.3"
+      lean: "Mathoverflow414012.sharp_independence_counterexamples"
+      module: "Mathoverflow414012"
+      status: "exact"
+      note: "Five explicit counterexamples (codiscreteCatFunctor, homBipartiteCat, sym2DiscreteCat, finsetDiscreteCat, and z2ActionGroupoidCat) proving sharp independence of all hypotheses."
