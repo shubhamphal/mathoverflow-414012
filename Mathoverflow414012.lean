@@ -2484,9 +2484,9 @@ def discreteCatFunctor : Type u ⥤ Cat.{u, u} where
   obj S := Cat.of (Discrete S)
   map f := (Discrete.functor fun s ↦ Discrete.mk (f s)).toCatHom
   map_id _ := Cat.ext (CategoryTheory.Functor.ext (fun ⟨_⟩ ↦ rfl)
-    (fun ⟨_⟩ ⟨_⟩ _ ↦ Subsingleton.elim _ _))
+    (fun ⟨_⟩ ⟨_⟩ _ ↦ (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _))
   map_comp _ _ := Cat.ext (CategoryTheory.Functor.ext (fun ⟨_⟩ ↦ rfl)
-    (fun ⟨_⟩ ⟨_⟩ _ ↦ Subsingleton.elim _ _))
+    (fun ⟨_⟩ ⟨_⟩ _ ↦ (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _))
 
 /-- The set-valued familial functor `B ⥤ Type u`. -/
 def familialFunctor {B : Type u₁} [Category.{u} B] {I : Type u} (A : I → B) : B ⥤ Type u where
@@ -4142,7 +4142,7 @@ theorem strictly_displayedFamilial_iff_pra_and_strictDiscreteFibration
           ((tF (D.map (hT.from X))).map_id a.1).trans ((bq (eqToHom a.2 ≫ ·) (au _)).trans
             ((bl _ _).trans (bm _ _))).symm)))
        left_inv := fun l => aC (bN (ad (fun ⟨⟨⟩⟩ => rfl) (fun ⟨⟨⟩⟩ ⟨⟨⟩⟩ m => by
-         have hm : m = 𝟙 (Discrete.mk PUnit.unit) := bB _ _; rw [hm]
+         have hm : m = 𝟙 (Discrete.mk PUnit.unit) := (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _; rw [hm]
          exact ((au _).symm.trans (bq (𝟙 _ ≫ ·) ((l.1.toFunctor.map_id _).symm.trans
            (av _).symm))))))
        right_inv := fun ⟨_, _⟩ => rfl }
@@ -4201,7 +4201,7 @@ theorem strictly_displayedFamilial_iff_pra_and_strictDiscreteFibration
          · exact (zI q a₁).trans ((bq (eqToHom h1 ≫ ·) (au _)).trans
             ((bl _ _).trans (bm _ _))).symm)))
       refine ⟨l, aC (bN (ad (fun ⟨⟨⟩⟩ => rfl) (fun ⟨⟨⟩⟩ ⟨⟨⟩⟩ f => by
-        have hf : f = 𝟙 (Discrete.mk PUnit.unit) := bB _ _; rw [hf]
+        have hf : f = 𝟙 (Discrete.mk PUnit.unit) := (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _; rw [hf]
         exact (au (𝟙 a₁)).symm.trans (bq (𝟙 a₁ ≫ ·) ((av (𝟙 a₁)).symm.trans (bq (· ≫ 𝟙 a₁)
           (W.1.toFunctor.map_id _).symm))))))⟩
    have _ : ∀ {i j : I} (m : i ⟶ j), IsIso (L.map (e m)) := fun {i j} m => by
@@ -4367,8 +4367,8 @@ private lemma f8 {B : Type u₁} [Category.{u} B] {T : B} (hT : IsTerminal T) (G
            have H : m.1 = 𝟙 (Discrete.mk i₁) := bB _ _
            have J : r = L := by have := aa m; rw [H, π.map_id, au] at this; exact this.symm
            subst J; rfl)
-          map_id := fun _ => bB _ _
-          map_comp := fun _ _ => bB _ _ }
+          map_id := fun _ => (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _
+          map_comp := fun _ _ => (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _ }
        inverse := aN fun y =>
         let p : (i : I) × (A i ⟶ X) := show (i : I) × (A i ⟶ X) from e.inv.app X y
         (a5 (show π.obj (Discrete.mk p.1) ⟶ X from p.2))
@@ -4401,7 +4401,7 @@ private lemma f8 {B : Type u₁} [Category.{u} B] {T : B} (hT : IsTerminal T) (G
         rcases h with ⟨E, _⟩
         exact bt (E.hom.eq))
       invFun := fun x => Quot.mk _ ⟨Discrete.mk x.1, Discrete.eqToIso x.2⟩
-      left_inv := Quot.ind fun ⟨⟨x⟩, _⟩ => bz ⟨bF _, bB _ _⟩
+      left_inv := Quot.ind fun ⟨⟨x⟩, _⟩ => bz ⟨bF _, (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _⟩
       right_inv := fun ⟨_, _⟩ => rfl }
    refine ⟨G.obj o, A, ⟨al (fun X => show (cw A).obj X ≅ G.obj X from
      aJ (show ((s : G.obj o) × (A s ⟶ X)) ≃ G.obj X from
@@ -6218,8 +6218,8 @@ theorem discrete_contravariant_elements_isPresheafCategory_iff
         rw [← a.homEquiv_comp, aE θ])).op
       map_id := fun _ => aL (Functor.Elements.hom_ext rfl), map_comp := fun _ _ => aL (Functor.Elements.hom_ext rfl) }
    let p : S.Elementsᵒᵖ ≌ Over X₀ := CategoryTheory.Equivalence.mk c b (al
-     (fun z => (CategoryOfElements.isoMk z.unop
-      (ag S (op z.unop.1.unop) (a.homEquiv (a.homEquiv.symm z.unop.2)))
+     (fun z => (Functor.Elements.isoMk (x := z.unop)
+      (y := ag S (op z.unop.1.unop) (a.homEquiv (a.homEquiv.symm z.unop.2)))
       (bF z.unop.1) (by
        dsimp; rw [aH, S.map_id, types_id_apply])).op.symm)
      (fun _ => aL (Functor.Elements.hom_ext ((au _).trans (av _).symm))))
@@ -7151,7 +7151,7 @@ private lemma fR {C : Type u} [ar C] (D₀ : C ⥤ Cat.{u, u}) (J : Type u) :
         (⟨op (ag s.pt z.1.unop.1 x), z.2⟩ : ax ((aB s.pt).leftOp ⋙ D₀))) W
       exact (bq Z.toFunctor.obj hz.symm).trans (bq (fun ρ => ρ.toFunctor.obj z0) (a0 ⟨p.1⟩)))
      (fun i l u => by
-      rcases i with ⟨⟨⟨c₁, x1⟩⟩, n⟩; rcases l with ⟨⟨⟨c₂, x2⟩⟩, A⟩
+      cases i with | mk i_b n => cases i_b with | op i_e => cases i_e with | @mk c₁ x1 => cases l with | mk l_b A => cases l_b with | op l_e => cases l_e with | @mk c₂ x2 =>
       have H : ∀ (T : s.pt.obj c₁) (S : s.pt.obj c₂) (m : c₂ ⟶ c₁) (E : tO (D₀.map m.unop) n ⟶ A)
        (v : (⟨op (ag s.pt c₁ T), n⟩ : ax ((aB s.pt).leftOp ⋙ D₀)) ⟶ ⟨op (ag s.pt c₂ S), A⟩)
        (U : m = v.1.unop.1)

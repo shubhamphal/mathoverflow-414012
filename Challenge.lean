@@ -413,9 +413,9 @@ def discreteCatFunctor : Type u ⥤ Cat.{u, u} where
   obj S := Cat.of (Discrete S)
   map f := (Discrete.functor fun s ↦ Discrete.mk (f s)).toCatHom
   map_id _ := Cat.ext (CategoryTheory.Functor.ext (fun ⟨_⟩ ↦ rfl)
-    (fun ⟨_⟩ ⟨_⟩ _ ↦ Subsingleton.elim _ _))
+    (fun ⟨_⟩ ⟨_⟩ _ ↦ (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _))
   map_comp _ _ := Cat.ext (CategoryTheory.Functor.ext (fun ⟨_⟩ ↦ rfl)
-    (fun ⟨_⟩ ⟨_⟩ _ ↦ Subsingleton.elim _ _))
+    (fun ⟨_⟩ ⟨_⟩ _ ↦ (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _))
 def familialFunctor {B : Type u₁} [Category.{u} B] {I : Type u} (A : I → B) : B ⥤ Type u where
   obj X := (i : I) × (A i ⟶ X)
   map f := TypeCat.ofHom fun p ↦ ⟨p.1, p.2 ≫ f⟩
