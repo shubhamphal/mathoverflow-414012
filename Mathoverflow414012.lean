@@ -150,7 +150,7 @@ private abbrev c6 := @Iso.hom_inv_id_assoc
 private abbrev c7 := @Iso.hom_inv_id_app_assoc
 private abbrev c8 := @CategoryTheory.Functor.map_comp_apply
 private abbrev c9 := @eqToHom_comp_heq_iff
-
+private lemma dHomEq {α : Type*} {a b : α} (x y : Discrete.Hom a b) : x = y := by cases x; cases y; rfl
 /-! ## Section 1. Bunge-Karoubi foundation for presheaf categories -/
 
 /-- A locally `u`-small category `E` is a `u`-small presheaf category. -/
@@ -4142,7 +4142,7 @@ theorem strictly_displayedFamilial_iff_pra_and_strictDiscreteFibration
           ((tF (D.map (hT.from X))).map_id a.1).trans ((bq (eqToHom a.2 ≫ ·) (au _)).trans
             ((bl _ _).trans (bm _ _))).symm)))
        left_inv := fun l => aC (bN (ad (fun ⟨⟨⟩⟩ => rfl) (fun ⟨⟨⟩⟩ ⟨⟨⟩⟩ m => by
-         have hm : m = 𝟙 (Discrete.mk PUnit.unit) := (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _; rw [hm]
+         have hm : m = 𝟙 (Discrete.mk PUnit.unit) := dHomEq _ _; rw [hm]
          exact ((au _).symm.trans (bq (𝟙 _ ≫ ·) ((l.1.toFunctor.map_id _).symm.trans
            (av _).symm))))))
        right_inv := fun ⟨_, _⟩ => rfl }
@@ -4201,7 +4201,7 @@ theorem strictly_displayedFamilial_iff_pra_and_strictDiscreteFibration
          · exact (zI q a₁).trans ((bq (eqToHom h1 ≫ ·) (au _)).trans
             ((bl _ _).trans (bm _ _))).symm)))
       refine ⟨l, aC (bN (ad (fun ⟨⟨⟩⟩ => rfl) (fun ⟨⟨⟩⟩ ⟨⟨⟩⟩ f => by
-        have hf : f = 𝟙 (Discrete.mk PUnit.unit) := (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _; rw [hf]
+        have hf : f = 𝟙 (Discrete.mk PUnit.unit) := dHomEq _ _; rw [hf]
         exact (au (𝟙 a₁)).symm.trans (bq (𝟙 a₁ ≫ ·) ((av (𝟙 a₁)).symm.trans (bq (· ≫ 𝟙 a₁)
           (W.1.toFunctor.map_id _).symm))))))⟩
    have _ : ∀ {i j : I} (m : i ⟶ j), IsIso (L.map (e m)) := fun {i j} m => by
@@ -4367,8 +4367,8 @@ private lemma f8 {B : Type u₁} [Category.{u} B] {T : B} (hT : IsTerminal T) (G
            have H : m.1 = 𝟙 (Discrete.mk i₁) := bB _ _
            have J : r = L := by have := aa m; rw [H, π.map_id, au] at this; exact this.symm
            subst J; rfl)
-          map_id := fun _ => (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _
-          map_comp := fun _ _ => (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _ }
+          map_id := fun _ => dHomEq _ _
+          map_comp := fun _ _ => dHomEq _ _ }
        inverse := aN fun y =>
         let p : (i : I) × (A i ⟶ X) := show (i : I) × (A i ⟶ X) from e.inv.app X y
         (a5 (show π.obj (Discrete.mk p.1) ⟶ X from p.2))
@@ -4381,14 +4381,14 @@ private lemma f8 {B : Type u₁} [Category.{u} B] {T : B} (hT : IsTerminal T) (G
            change (show (i : I) × (A i ⟶ X) from (e.inv.app X) ((e.hom.app X) w)).2 = _
            generalize (show (i : I) × (A i ⟶ X) from (e.inv.app X) ((e.hom.app X) w)) = q at C
            cases C; exact (au _).symm)).symm)
-        (fun _ => a9 _ _ (bB _ _))
+        (fun _ => a9 _ _ (dHomEq _ _))
        counitIso := al (fun ⟨y⟩ => bp (aO (by exact ac (e.inv_hom_id_app X) y)))
-        (fun _ => bB _ _) }
+        (fun _ => dHomEq _ _) }
     mapIso := fun {X Y} f => al (fun a => bp (aO (by exact (ac (e.hom.naturality f)
        (show (cw A).obj X from (⟨a.1.as, a.hom⟩ : (i : I) × (A i ⟶ X)))).symm)))
-     (fun _ => bB _ _)
-    mapIso_id := fun _ _ => bB _ _
-    mapIso_comp := fun ⦃_ _ _⦄ _ _ _ => bB _ _ }⟩
+     (fun _ => dHomEq _ _)
+    mapIso_id := fun _ _ => dHomEq _ _
+    mapIso_comp := fun ⦃_ _ _⦄ _ _ _ => dHomEq _ _ }⟩
  · rintro ⟨P⟩; obtain ⟨o, b, _, k⟩ := eF hT P
    have t : ∀ s : G.obj o, ∃ (N : B), bD ((cp (G ⋙ cv) b (Discrete.mk s)).CorepresentableBy N) :=
     fun s => (k (Discrete.mk s)).has_corepresentation
@@ -4401,7 +4401,7 @@ private lemma f8 {B : Type u₁} [Category.{u} B] {T : B} (hT : IsTerminal T) (G
         rcases h with ⟨E, _⟩
         exact bt (E.hom.eq))
       invFun := fun x => Quot.mk _ ⟨Discrete.mk x.1, Discrete.eqToIso x.2⟩
-      left_inv := Quot.ind fun ⟨⟨x⟩, _⟩ => bz ⟨bF _, (fun (x y : Discrete.Hom _ _) => match x, y with | ⟨_⟩, ⟨_⟩ => rfl) _ _⟩
+      left_inv := Quot.ind fun ⟨⟨x⟩, _⟩ => bz ⟨bF _, dHomEq _ _⟩
       right_inv := fun ⟨_, _⟩ => rfl }
    refine ⟨G.obj o, A, ⟨al (fun X => show (cw A).obj X ≅ G.obj X from
      aJ (show ((s : G.obj o) × (A s ⟶ X)) ≃ G.obj X from
